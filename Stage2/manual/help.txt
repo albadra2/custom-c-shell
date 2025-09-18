@@ -1,0 +1,96 @@
+Name: Abdullah Albadry
+Student Number: 23450914
+I, Abdullah Albadry, acknowledge all of DCU's Academic Integrity Policies.
+
+
+Custom Shell Help Manual
+========================
+
+Welcome to the Custom Shell! This manual provides an overview of the commands and features available in the shell, as well as instructions on how to build and use it.
+
+Building the Shell
+------------------
+
+1. Navigate to the `src` directory of the project.
+2. Use the provided `makefile` to build the shell by running the following command: make
+
+This will compile the shell and create a symbolic link for easy execution.
+
+Running the Shell
+-----------------
+
+- **Interactive Mode**: Run the shell without arguments to enter interactive mode.
+- Navigate to the `src` directory.
+- Execute the shell using the symbolic link:
+ ```
+ ./customshell
+ ```
+
+- **Batch Mode**: Provide a file with commands as an argument to execute them in sequence.
+- Example:
+ ```
+ ./customshell batchfile
+ ```
+
+Internal Commands
+-----------------
+
+1. cd [directory]
+- Change the current directory to the specified directory.
+- If no directory is specified, it displays the current directory.
+- Example: `cd /home/user`
+
+2. clr
+- Clear the terminal screen.
+- Example: `clr`
+
+3. dir [directory]
+- List the contents of the specified directory.
+- If no directory is specified, it lists the contents of the current directory.
+- Example: `dir /home/user`
+
+4. environ
+- Display all environment variables.
+- Example: `environ`
+
+5. echo [text]
+- Display the specified text on the screen.
+- Example: `echo Hello, World!`
+
+6. help
+- Display this help manual.
+- Example: `help`
+
+7. pause
+- Pause the shell until 'Enter' is pressed.
+- Example: `pause`
+
+8. quit
+- Exit the shell.
+- Example: `quit`
+
+External Commands
+-----------------
+
+- The shell supports executing external commands using the system's PATH.
+- Example: `ls -l`
+
+I/O Redirection
+---------------
+
+- Input Redirection: Use `<` to redirect input from a file.
+- Example: `cat < input.txt`
+
+- Output Redirection: Use `>` to redirect output to a file (overwrites).
+- Example: `ls > output.txt`
+
+- Append Output: Use `>>` to append output to a file.
+- Example: `echo "Hello" >> output.txt`
+
+Background Execution
+--------------------
+
+- Use `&` at the end of a command to run it in the background.
+- Example: `sleep 10 &`
+
+For more information, refer to the README file.

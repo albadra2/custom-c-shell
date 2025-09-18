@@ -1,0 +1,22 @@
+/*
+Name: Abdullah Albadry
+Student Number: 23450914
+I, Abdullah Albadry, acknowledge all of DCU's Academic Integrity Policies.
+*/
+
+
+Custom Shell Help
+
+This shell supports the following internal commands:
+
+- cd [directory]: Change the current directory. If no directory is specified, it prints the current directory.
+- clr: Clear the screen.
+- dir [directory]: List the contents of the specified directory. If no directory is specified, it lists the current directory.
+- environ: List all environment variables.
+- echo [text]: Print the specified text to the display.
+- help: Display this help manual.
+- pause: Pause the shell until 'Enter' is pressed.
+- quit: Exit the shell.
+
+To run the shell from the src directory, use the following command:
+../bin/customshell
