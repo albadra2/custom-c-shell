@@ -1,17 +1,116 @@
-# CSC1021 Operating Systems: customshell
+# Custom C Shell
 
-## Introduction
+## Overview
 
-This is the starter repository for the _CSC1021 Operating Systems_ project entitled `customshell` and which you must complete individually. https://loop.dcu.ie/mod/assign/view.php?id=2594886
+This project implements a simple Unix-style shell in the C programming language, called **customshell**.    
 
-## What you need to do
+The project is delivered in **3 stages** (Stage 1, Stage 2, Stage 3) with incremental functionality.  
 
-You should follow the instructions below:
+---
 
-1. fork (do not clone) this repository.  Once you have forked it, make your own repository private add both me (Graham Healy - @healygr) as "maintainer". You must do both of these steps before adding any deliverables. Maintainer: Manage -> Members -> Invite members -> search for and select @healygr -> set Select Maximum role to maintainer -> click Invite; Private: Settings -> General -> Visibility, project features, permissions -> Project visibility = private.
-2. There are 3 folders (Stage1, Stage2, and Stage3), and within each of these a `src`, `manual`, `bin` directory.
-3. Add your files relating to the manual/help command to the `manual` directory.
-4. Your `makefile` should build the binary and place it in the `bin` directory.
+## Features
 
-## Other notes
-There are supporting exercises to help you with the project.  You will find them all under  [Lab04/05 on the Loop CSC1021 Site](https://loop.dcu.ie/mod/book/view.php?id=2588690).  Use Git regularly and commit versions of your code often.
+### Stage 1
+- **Internal Commands**
+  - `cd` – change current directory (or display if no argument). Updates `$PWD`.
+  - `clr` – clear the terminal screen.
+  - `dir` – list directory contents (like `ls -al`).
+  - `environ` – display all environment variables.
+  - `echo` – print arguments (collapsing multiple spaces/tabs).
+  - `help` – display user manual with `more` filter.
+  - `pause` – pause execution until Enter is pressed.
+  - `quit` – exit the shell.
+- **Batch Mode**
+  - If invoked as `./customshell batchfile`, commands are read and executed from the file.
+- **Shell Environment**
+  - Sets environment variable `shell=/path/to/customshell`.
+
+### Stage 2
+- **External Commands**
+  - Launch programs using fork + exec, with `parent=/path/to/customshell` added to environment.
+- **I/O Redirection**
+  - Input `< inputfile`  
+  - Output overwrite `> outputfile`  
+  - Output append `>> outputfile`  
+  - Works for both internal (`dir`, `environ`, `echo`, `help`) and external commands.
+- **Background Execution**
+  - Commands ending with `&` run in the background while shell prompt remains available.
+
+### Stage 3
+- **Demonstration Video**
+  - 5-minute video showing:
+    - Operation of internal commands.
+    - Running external commands in background (e.g. `./sleepy 5 &`).
+    - Demonstration of I/O redirection.
+    - Code walkthrough (focus on external commands, fork/exec, redirection with `freopen` / `dup`).
+
+---
+
+## Project Structure
+
+- `makefile` – builds the `customshell` binary.
+- `customshell.c` – main shell implementation.
+- `utility.c` – supporting functions.
+- `customshell.h` – header definitions.
+- `Stage1/`, `Stage2/`, `Stage3/` – submission directories for each project stage.
+
+---
+
+## Building
+
+Compile the shell using the provided `makefile`:
+
+```bash
+make
+```
+This generates the executable:
+```bash
+./customshell
+```
+---
+## Usage
+Interactive Mode
+Run the shell directly:
+```bash
+./customshell
+```
+Prompt will show the current working directory.
+## Batch Mode
+Provide a batch file:
+```bash
+./customshell batchfile
+```
+Executes all commands in the file sequentially.
+## Example Commands
+```bash
+cd /home/user
+dir
+echo Hello World
+environ
+pause
+quit
+```
+## I/O Redirection Examples
+```bash
+dir > out.txt
+echo Hello >> log.txt
+./myprogram < input.txt > output.txt
+```
+## Background Execution
+```bash
+./sleepy 5 &
+dir
+```
+## User Manual (Beginner - Friendly)
+
+- `cd [dir]` – change directory, or show current if none given.
+- `clr` – clear screen.
+- `dir [dir]` – list contents of a directory.
+- `environ` – show all environment variables.
+- `echo [text]` – print text.
+- `help` – open manual.
+- `pause` – wait until Enter is pressed.
+- `quit` – exit the shell.
+- `[program] [args]` – run external program.
+- `[command] < infile > outfile` – redirect input/output.
+- `[command] &` – run process in background.
